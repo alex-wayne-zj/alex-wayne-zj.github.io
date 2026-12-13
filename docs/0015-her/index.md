@@ -3,7 +3,7 @@ title: Her
 date: 2026-12-06
 cover: "cover.jpg"
 tags:
-  - 随笔
+  - 指北
 description: "My dream girl!"
 ---
 

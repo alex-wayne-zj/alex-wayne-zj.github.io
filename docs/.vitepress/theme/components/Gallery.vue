@@ -49,7 +49,7 @@
 
 <script setup>
 import Card from './Card.vue'
-import { ref, computed, onMounted, onUnmounted } from 'vue';
+import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue';
 import { useRouter } from 'vitepress'
 import { blogs } from './data.js'
 
@@ -137,9 +137,12 @@ function selectTag(tag) {
   writeUrl('push')
 }
 
-function selectPage(page) {
+async function selectPage(page) {
+  if (page === currentPage.value) return
   currentPage.value = page
   writeUrl('push')
+  await nextTick()
+  window.scrollTo({ top: 0, behavior: 'instant' })
 }
 
 onMounted(() => {
